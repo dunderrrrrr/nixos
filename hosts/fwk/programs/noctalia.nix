@@ -5,6 +5,12 @@
     rev = "main";
     hash = "sha256-shqU44KPoHemnFNo4JdON4yZ+JJLHRbqMTUNYqKi56s=";
   };
+  dblab = pkgs.fetchFromGitHub {
+    owner = "dunderrrrrr";
+    repo = "noctalia-dblab";
+    rev = "main";
+    hash = "sha256-Mh0sh0brpLqz7Q19YxPj6MWm1GKSXbC52so1/FQG3KU=";
+  };
 in {
   programs.noctalia = {
     enable = true;
@@ -41,6 +47,7 @@ in {
           "weather"
         ];
         end = [
+          "dunderrrrrr/noctalia-dblab:bar"
           "cpu"
           "ram"
           "network_rx"
@@ -94,4 +101,6 @@ in {
 
   xdg.dataFile."noctalia/plugins/ostgotapendeln_next_train".source =
     ostgotapendeln-next-train;
+
+  xdg.dataFile."noctalia/plugins/noctalia-dblab".source = dblab;
 }
