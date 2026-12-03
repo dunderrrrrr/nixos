@@ -88,11 +88,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1782667672,
-        "narHash": "sha256-WtvE0OH0TblL+ZVcDAJfSht9It/fQt8J4YG4SWo+oxI=",
+        "lastModified": 1796312217,
+        "narHash": "sha256-p2D0U4l6UxvdGuqANDNbTHdMkXe24wyPk2DUVQ5SWm0=",
         "owner": "dunderrrrrr",
         "repo": "nixos-deltachat-relay",
-        "rev": "c56039621cfb61453744dc569b6db09fc2930157",
+        "rev": "419478feb3dd239725fe919c05f5f7cf7457b143",
         "type": "github"
       },
       "original": {
