@@ -80,6 +80,8 @@ in {
     domain = "chat.rosamjolk.se";
     acmeEmail = "noreply@rosamjolk.se";
   };
+  # Reload mail services after renewal so they pick up the new cert.
+  security.acme.certs."chat.rosamjolk.se".reloadServices = ["postfix.service" "dovecot.service"];
 
   virtualisation.docker = {
     enable = true;

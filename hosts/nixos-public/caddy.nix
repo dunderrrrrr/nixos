@@ -121,8 +121,14 @@
           log {
             output discard
           }
-          reverse_proxy /.well-known/acme-challenge/* 127.0.0.1:8402
-          redir https://{host}{uri} 301
+          # handle blocks: Caddy runs `redir` before `reverse_proxy`, so without
+          # them the ACME challenge gets 301'd to https and renewal fails.
+          handle /.well-known/acme-challenge/* {
+            reverse_proxy 127.0.0.1:8402
+          }
+          handle {
+            redir https://{host}{uri} 301
+          }
         '';
       };
 
