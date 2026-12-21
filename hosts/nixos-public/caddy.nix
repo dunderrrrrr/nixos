@@ -59,8 +59,9 @@
       "bryggjakt.se" = {
         extraConfig = ''
           import secure_headers
-          reverse_proxy 127.0.0.1:8014
-          file_server
+          reverse_proxy 127.0.0.1:8014 {
+            lb_try_duration 30s
+          }
         '';
       };
 
