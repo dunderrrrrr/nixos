@@ -24,6 +24,11 @@
     #!${pkgs.stdenv.shell}
     ${builtins.readFile ./scripts/brygglogg-backup.sh}
   '';
+
+  bryggjaktBackupScript = pkgs.writeScript "bryggjakt-backup" ''
+    #!${pkgs.stdenv.shell}
+    ${builtins.readFile ./scripts/bryggjakt-backup.sh}
+  '';
 in {
   imports = [
     ./caddy.nix
@@ -38,11 +43,18 @@ in {
     secrets = {
       brygglogg_s3_access_key_id = {};
       brygglogg_s3_secret_access_key = {};
+      bryggjakt_s3_access_key_id = {};
+      bryggjakt_s3_secret_access_key = {};
     };
 
     templates."brygglogg-backup.env".content = ''
       RCLONE_CONFIG_S3_ACCESS_KEY_ID=${config.sops.placeholder.brygglogg_s3_access_key_id}
       RCLONE_CONFIG_S3_SECRET_ACCESS_KEY=${config.sops.placeholder.brygglogg_s3_secret_access_key}
+    '';
+
+    templates."bryggjakt-backup.env".content = ''
+      RCLONE_CONFIG_S3_ACCESS_KEY_ID=${config.sops.placeholder.bryggjakt_s3_access_key_id}
+      RCLONE_CONFIG_S3_SECRET_ACCESS_KEY=${config.sops.placeholder.bryggjakt_s3_secret_access_key}
     '';
   };
 
@@ -239,6 +251,30 @@ in {
 
   systemd.timers.brygglogg-backup = {
     description = "Daily backup of brygglogg (Ghost) to S3";
+    wantedBy = ["timers.target"];
+    timerConfig = {
+      OnCalendar = "daily";
+      Persistent = true;
+      RandomizedDelaySec = "15min";
+    };
+  };
+
+  systemd.services.bryggjakt-backup = {
+    description = "Backup bryggjakt (Postgres + project) to S3";
+    after = ["network-online.target" "docker.service"];
+    wants = ["network-online.target"];
+    requires = ["docker.service"];
+    path = [pkgs.rclone pkgs.gnutar pkgs.gzip pkgs.docker];
+    serviceConfig = {
+      Type = "oneshot";
+      User = "root";
+      EnvironmentFile = config.sops.templates."bryggjakt-backup.env".path;
+      ExecStart = "${bryggjaktBackupScript}";
+    };
+  };
+
+  systemd.timers.bryggjakt-backup = {
+    description = "Daily backup of bryggjakt to S3";
     wantedBy = ["timers.target"];
     timerConfig = {
       OnCalendar = "daily";
