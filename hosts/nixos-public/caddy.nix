@@ -9,6 +9,12 @@
     enable = true;
 
     extraConfig = ''
+      (tls_policy) {
+        tls {
+          protocols tls1.2 tls1.3
+        }
+      }
+
       (secure_headers) {
         header {
           Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
@@ -23,6 +29,7 @@
     virtualHosts = {
       "hotels.dunderrrrrr.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           reverse_proxy 127.0.0.1:8001
 
@@ -34,6 +41,7 @@
 
       "david.dunderrrrrr.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
 
           basic_auth {
@@ -50,6 +58,7 @@
 
       "swarje.dunderrrrrr.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           reverse_proxy 127.0.0.1:8002
           file_server
@@ -58,6 +67,7 @@
 
       "bryggjakt.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           reverse_proxy 127.0.0.1:8014 {
             lb_try_duration 30s
@@ -67,6 +77,7 @@
 
       "huslogg.dunderrrrrr.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           reverse_proxy 127.0.0.1:8004
           file_server
@@ -74,6 +85,7 @@
       };
       "wcwp.dunderrrrrr.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           reverse_proxy 127.0.0.1:8009
           file_server
@@ -81,12 +93,14 @@
       };
       "brygglogg.dunderrrrrr.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           redir https://bryggis.se{uri} permanent
         '';
       };
       "bryggis.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           reverse_proxy 127.0.0.1:8011
           file_server
@@ -94,6 +108,7 @@
       };
       "c.bryggis.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           reverse_proxy 127.0.0.1:8888
           file_server
@@ -101,6 +116,7 @@
       };
       "domänfluff.dunderrrrrr.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           reverse_proxy 127.0.0.1:8012
           file_server
@@ -108,6 +124,7 @@
       };
       "staeder.dunderrrrrr.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           reverse_proxy 127.0.0.1:8013
           file_server
@@ -115,12 +132,14 @@
       };
       "rosamjolk.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           redir https://chat.rosamjolk.se{uri} permanent
         '';
       };
       "rosamjölk.se" = {
         extraConfig = ''
+          import tls_policy
           import secure_headers
           redir https://chat.rosamjolk.se{uri} permanent
         '';
@@ -143,6 +162,7 @@
 
       "chat.rosamjolk.se" = {
         extraConfig = ''
+          import tls_policy
           log {
             output discard
           }
