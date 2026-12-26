@@ -135,7 +135,7 @@
       nodejs
       docker
       yubikey-manager
-      devenv
+      # devenv
       jujutsu
       gnome-disk-utility
       metasploit
@@ -157,7 +157,7 @@
       rustup
       vscode-langservers-extracted
       typescript-language-server
-      python313Packages.python-lsp-server
+      # python313Packages.python-lsp-server
       vtsls
       ty
       basedpyright
