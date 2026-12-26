@@ -65,6 +65,21 @@
         }
       ];
     };
+    nixosConfigurations.nixos-bryggjakt = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = {inherit inputs;};
+      modules = [
+        ./hosts/nixos-bryggjakt/configuration.nix
+        ./hosts/_shared_configs/config.nix
+
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.users.emil = import ./hosts/nixos-bryggjakt/home.nix;
+        }
+      ];
+    };
     nixosConfigurations.fwk = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
