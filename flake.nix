@@ -69,6 +69,7 @@
       system = "x86_64-linux";
       specialArgs = {inherit inputs;};
       modules = [
+        sops-nix.nixosModules.sops
         ./hosts/nixos-bryggjakt/configuration.nix
         ./hosts/_shared_configs/config.nix
 

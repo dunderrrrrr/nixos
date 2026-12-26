@@ -1,6 +1,7 @@
 keys:
   - &emil_fwk age10gxgzveclu0npz636l8jdaeqaadkpl6ncztmqmhhg6kll4tep9psalfz35
   - &host_nixos_public age1we2jrnj7qnuzeym0pj73a9ppcx79xakf5q5anq9cm7a6nj9ey4xspc7j3v
+  - &host_nixos_bryggjakt age1heyh6fmn9j973qxczyfaykm0a0dcmyd57es8uuu7hmsmgaak8s4qc792cv
 
 creation_rules:
   - path_regex: hosts/nixos-public/secrets\.yaml$
@@ -8,3 +9,8 @@ creation_rules:
       - age:
           - *emil_fwk
           - *host_nixos_public
+  - path_regex: hosts/nixos-bryggjakt/secrets\.yaml$
+    key_groups:
+      - age:
+          - *emil_fwk
+          - *host_nixos_bryggjakt

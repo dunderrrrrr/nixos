@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-BRYGGJAKT_ROOT="/home/emil/projects/bryggjakt"
+BRYGGJAKT_ROOT="/home/emil/bryggjakt"
 
 RCLONE_BUCKET="bryggjakt-backups"
 RETAIN_AGE="14d"
