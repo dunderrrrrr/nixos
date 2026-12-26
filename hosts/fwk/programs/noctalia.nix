@@ -63,7 +63,7 @@ in {
         format = "{:%H:%M:%S}";
 
         capsule = true;
-        capsule_fill = "surface_variant";
+        capsule_fill = "surface_container";
         capsule_opacity = 0.6;
       };
 
