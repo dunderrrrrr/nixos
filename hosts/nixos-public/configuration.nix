@@ -38,6 +38,7 @@ in {
     secrets = {
       brygglogg_s3_access_key_id = {};
       brygglogg_s3_secret_access_key = {};
+      umami_app_secret = {};
     };
 
     templates."brygglogg-backup.env".content = ''
@@ -82,6 +83,15 @@ in {
   };
   # Reload mail services after renewal so they pick up the new cert.
   security.acme.certs."chat.rosamjolk.se".reloadServices = ["postfix.service" "dovecot.service"];
+
+  services.umami = {
+    enable = true;
+    settings = {
+      APP_SECRET_FILE = config.sops.secrets.umami_app_secret.path;
+      PORT = 8015;
+      DISABLE_TELEMETRY = true;
+    };
+  };
 
   virtualisation.docker = {
     enable = true;

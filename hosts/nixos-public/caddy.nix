@@ -130,6 +130,13 @@
           file_server
         '';
       };
+      "umami.dunderrrrrr.se" = {
+        extraConfig = ''
+          import tls_policy
+          import secure_headers
+          reverse_proxy 127.0.0.1:8015
+        '';
+      };
       "rosamjolk.se" = {
         extraConfig = ''
           import tls_policy
