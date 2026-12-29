@@ -79,6 +79,7 @@ in {
     docker-compose
     direnv
     rclone
+    ctop
   ];
 
   services.xserver.xkb = {
