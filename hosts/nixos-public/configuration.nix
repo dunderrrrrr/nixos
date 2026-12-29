@@ -124,7 +124,7 @@ in {
     git
     caddy
     goaccess
-    devenv
+    # devenv
     screen
     docker-compose
     direnv
